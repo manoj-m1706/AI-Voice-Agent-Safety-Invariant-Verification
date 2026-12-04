@@ -40,7 +40,7 @@ class LLMClientProtocol(Protocol):
     async def is_available(self) -> bool: ...
 
     async def generate_json(
-        self, system_prompt: str, user_prompt: str
+        self, system_prompt: str, user_prompt: str, /
     ) -> dict[str, Any]: ...
 
 _SYSTEM_PROMPT = (
