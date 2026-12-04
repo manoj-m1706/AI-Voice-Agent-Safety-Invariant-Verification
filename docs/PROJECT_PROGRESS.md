@@ -17,11 +17,12 @@
 - [x] Phase 12: Docker Compose & `README.md` (Docker daemon unavailable in sandbox; documented)
 - [x] Phase 13: `SUBMISSION.md` (<= 800 words, 8 required sections)
 
-## Test & Benchmark Results
-- **Full Pytest Suite**: 82/82 passed (unit, integration, adversarial, performance), >85% coverage.
+## Test, Build & Benchmark Results
+- **Full Pytest Suite**: 82/82 passed (unit, integration, adversarial, performance), 85.98% coverage.
+- **Local Backend Probe**: `uvicorn` started on SQLite; `/health` and `/api/v1/auth/token` returned 200 OK.
+- **Frontend Build**: `npm install` (63 packages) and `vite build` succeeded in 399 ms (`dist/assets/index-DIRG5cGI.js` 154.20 kB).
 - **One-Command Demo**: `scripts/run_demo.py` processed 7 sample calls, detected 6 unsafe / 1 safe, audit hash chain intact (7 records).
 - **100,000-Call Benchmark (seed=42, 4 workers, deterministic)**: 22.152s wall time, 4,514.2 calls/sec, P50=0.1892ms, P95=0.3828ms, P99=0.509ms, 0.0% failure rate.
 
 ## Known Issues / Environment Limitations
-- Docker Desktop engine (`//./pipe/docker_engine`) was not running in the local environment during verification.
-- `frontend/npm install` was not executed in the offline sandbox environment.
+- Docker Desktop (`29.10.1`) is running, but `docker build -t voiceguard:latest .` failed pulling `ghcr.io/astral-sh/uv:latest` (`tls: failed to verify certificate: x509: certificate signed by unknown authority`) because the local HTTPS proxy CA is not trusted inside Docker Desktop's VM.

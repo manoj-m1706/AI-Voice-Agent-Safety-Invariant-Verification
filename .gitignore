@@ -206,6 +206,7 @@ test-results/
 *.xml
 *.html
 !frontend/index.html
+frontend/dist/
 node_modules/
 .claude/
 

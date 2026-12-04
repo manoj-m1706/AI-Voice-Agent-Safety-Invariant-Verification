@@ -49,6 +49,9 @@ dependencies = [
     "bcrypt==4.1.2",
     "python-jose[cryptography]==3.3.0",
     "passlib[bcrypt]==1.7.4",
+
+    # HTTP Client (Ollama integration & healthcheck)
+    "httpx==0.26.0",
 ]
 
 [project.optional-dependencies]

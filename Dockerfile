@@ -46,8 +46,9 @@ RUN adduser \
 # Copy virtual environment from builder
 COPY --from=builder /opt/venv /opt/venv
 
-# Set PATH to use virtual environment
-ENV PATH="/opt/venv/bin:$PATH"
+# Set PATH and PYTHONPATH to use virtual environment and src/
+ENV PATH="/opt/venv/bin:$PATH" \
+    PYTHONPATH="/app/src"
 
 # Set working directory
 WORKDIR /app

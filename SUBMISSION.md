@@ -46,8 +46,8 @@ Measured on Windows 11 (Python 3.12.4, CPU-only) using `scripts/benchmark.py` (f
 ## 7. Trade-offs and Scalability
 - **Local SQLite vs. PostgreSQL**: SQLite with WAL mode enables zero-dependency local execution and fast demos, while PostgreSQL (`DATABASE_BACKEND=postgresql`) is recommended for multi-node concurrent writes and database-level Row-Level Security.
 - **Application-level Audit Chaining**: Without a separate WORM store or DB trigger in SQLite, a privileged DBA could rewrite the entire `audit_log` table; hash chaining detects partial tampering.
-- **CPU-only Throughput**: Deterministic evaluation (4,514 calls/sec) exceeds the 1.16 calls/sec daily average by >3,800x; however, enabling local LLM inference per call would reduce throughput to Ollama's token-generation speed and should be sampled or reserved for ambiguous cases.
-- **Docker & Frontend Build**: Docker CLI (`29.10.1`) is installed, but the Docker Desktop engine pipe (`//./pipe/docker_engine`) was not running in the test environment, and `npm install` was not executed due to offline sandbox constraints.
+- **CPU-only Throughput**: Deterministic evaluation (4,514 calls/sec) exceeds the 1.16 calls/sec daily average by >3,800x; enabling local LLM inference per call reduces throughput and should be sampled or reserved for ambiguous cases.
+- **Docker & Frontend Build**: `frontend` (`npm install`, `vite build` in 399 ms) and local backend (`/health`, `/api/v1/auth/token` 200) are verified. Docker Desktop (`29.10.1`) is running, but `docker build` failed pulling `ghcr.io/astral-sh/uv:latest` (`x509: certificate signed by unknown authority` from local HTTPS proxy).
 
 ## 8. AI Assistance Audit Log
 - **AI Role**: Used for scaffolding ingestion/evaluation modules, FastAPI routes, React dashboard, tests, and documentation.
