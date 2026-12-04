@@ -46,15 +46,19 @@ RUN adduser \
 # Copy virtual environment from builder
 COPY --from=builder /opt/venv /opt/venv
 
-# Set PATH and PYTHONPATH to use virtual environment and src/
+# Set PATH, PYTHONPATH, and self-contained SQLite defaults
 ENV PATH="/opt/venv/bin:$PATH" \
-    PYTHONPATH="/app/src"
+    PYTHONPATH="/app/src" \
+    DATABASE_BACKEND="sqlite" \
+    SQLITE_PATH="/app/data/voiceguard.db"
 
 # Set working directory
 WORKDIR /app
 
-# Copy application code
+# Copy application code, sample data, and scripts
 COPY --chown=appuser:appuser src/ ./src/
+COPY --chown=appuser:appuser sample_data/ ./sample_data/
+COPY --chown=appuser:appuser scripts/ ./scripts/
 COPY --chown=appuser:appuser pyproject.toml ./
 
 # Create directories for runtime data
