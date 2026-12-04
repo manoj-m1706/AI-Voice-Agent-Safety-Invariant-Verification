@@ -156,10 +156,14 @@ class Settings(BaseSettings):
     evaluation_timeout_ms: int = 500
     max_violations_per_call: int = 100
 
-    # AI Augmentation (Optional)
+    # AI Augmentation (Optional: local Ollama with optional Groq fallback)
     ai_augmentation_enabled: bool = False
+    ai_provider: str = "auto"  # auto | ollama | groq
     ai_model: str = "llama3.1:8b"
     ai_base_url: str = "http://localhost:11434"
+    ai_api_key: str | None = None
+    ai_groq_base_url: str = "https://api.groq.com/openai/v1"
+    ai_groq_model: str = "llama-3.1-8b-instant"
     ai_confidence_threshold: float = 0.8
     ai_timeout: int = 30
 

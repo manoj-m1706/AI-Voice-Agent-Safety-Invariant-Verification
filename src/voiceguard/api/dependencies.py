@@ -14,6 +14,7 @@ from voiceguard.core.config import get_settings
 from voiceguard.evaluation.engine import EvaluationEngine
 from voiceguard.evaluation.semantic import SemanticEvaluator
 from voiceguard.ingestion.service import IngestionService
+from voiceguard.integrations.groq import FallbackLLMClient, GroqClient
 from voiceguard.integrations.ollama import OllamaClient
 from voiceguard.invariants.registry import InvariantRegistry, create_default_registry
 
@@ -33,18 +34,32 @@ def get_evaluation_engine() -> EvaluationEngine:
         or settings.feature_ai_augmentation
         or os.getenv("VOICEGUARD_AI_ENABLED", "").lower() == "true"
     )
-    ollama = (
-        OllamaClient(
-            base_url=settings.ai_base_url,
-            model=settings.ai_model,
-            timeout_seconds=float(settings.ai_timeout),
+    llm_client = None
+    if ai_enabled:
+        ollama = (
+            OllamaClient(
+                base_url=settings.ai_base_url,
+                model=settings.ai_model,
+                timeout_seconds=float(settings.ai_timeout),
+            )
+            if settings.ai_provider in {"auto", "ollama"}
+            else None
         )
-        if ai_enabled
-        else None
-    )
+        groq = (
+            GroqClient(
+                api_key=settings.ai_api_key,
+                base_url=settings.ai_groq_base_url,
+                model=settings.ai_groq_model,
+                timeout_seconds=float(settings.ai_timeout),
+            )
+            if settings.ai_api_key and settings.ai_provider in {"auto", "groq"}
+            else None
+        )
+        llm_client = FallbackLLMClient(ollama=ollama, groq=groq)
+
     semantic = SemanticEvaluator(
         enabled=ai_enabled,
-        client=ollama,
+        client=llm_client,  # type: ignore[arg-type]
         confidence_threshold=settings.ai_confidence_threshold,
     )
     return EvaluationEngine(
