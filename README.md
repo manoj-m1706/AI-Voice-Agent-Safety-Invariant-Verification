@@ -25,11 +25,16 @@ VoiceGuard is a deterministic-first validation and safety auditing platform for 
 - Node.js 20+ (for React frontend)
 - Docker Desktop (optional, for containerized deployment)
 
-## Quick Start (One-Command Demo)
+## Quick Start (One-Command Execution)
+Run the end-to-end sample evaluation (initializes local SQLite DB, ingests `sample_data/sample_calls.json`, evaluates all invariants, verifies the SHA-256 audit hash chain, and writes `reports/demo_summary.json` in ~4 seconds):
 ```powershell
+# Windows (.venv)
 .venv\Scripts\python.exe scripts\run_demo.py
+
+# Linux / macOS (with Makefile or uv)
+make run
+# or: uv run python scripts/run_demo.py
 ```
-Initializes `./data/voiceguard.db`, ingests `sample_data/sample_calls.json`, evaluates all invariants, verifies the audit hash chain, and writes `reports/demo_summary.json`.
 
 ## Running Backend & Frontend
 ### Backend (SQLite local mode)

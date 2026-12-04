@@ -48,16 +48,17 @@ async def main() -> None:
                 session, req, authenticated_tenant_id=tenant_id, evaluate_now=True
             )
             ev = outcome.evaluation
+            summary_tag = (outcome.call.tags or {}).get("evaluation_summary") or {}
             results.append(
                 {
                     "call_id": item["call_id"],
                     "duplicate": outcome.duplicate,
-                    "status": ev.status.value if ev else outcome.call.status.value,
-                    "risk_score": ev.risk_score if ev else None,
-                    "risk_level": ev.risk_level.value if ev else None,
+                    "status": ev.status.value if ev else summary_tag.get("status", outcome.call.status.value),
+                    "risk_score": ev.risk_score if ev else summary_tag.get("risk_score"),
+                    "risk_level": ev.risk_level.value if ev else summary_tag.get("risk_level"),
                     "violations": [v.invariant_id for v in ev.deterministic_findings]
                     if ev
-                    else [],
+                    else (["(cached; see DB)"] if outcome.duplicate else []),
                 }
             )
 
