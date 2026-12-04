@@ -18,7 +18,7 @@ class _OfflineOllama:
     async def is_available(self) -> bool:
         return False
 
-    async def generate_json(self, system_prompt: str, user_prompt: str) -> dict:
+    async def generate_json(self, _system_prompt: str, _user_prompt: str) -> dict:
         raise RuntimeError("Ollama offline")
 
 
@@ -28,7 +28,7 @@ class _WorkingGroq:
     async def is_available(self) -> bool:
         return True
 
-    async def generate_json(self, system_prompt: str, user_prompt: str) -> dict:
+    async def generate_json(self, _system_prompt: str, _user_prompt: str) -> dict:
         return {
             "findings": [
                 {
