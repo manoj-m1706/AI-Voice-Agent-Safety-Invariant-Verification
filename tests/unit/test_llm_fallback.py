@@ -4,6 +4,8 @@ Unit tests for optional Ollama -> Groq fallback LLM integration.
 
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 
 from voiceguard.evaluation.engine import EvaluationEngine
@@ -18,7 +20,7 @@ class _OfflineOllama:
     async def is_available(self) -> bool:
         return False
 
-    async def generate_json(self, _system_prompt: str, _user_prompt: str) -> dict:
+    async def generate_json(self, _system_prompt: str, _user_prompt: str) -> dict[str, Any]:
         raise RuntimeError("Ollama offline")
 
 
@@ -28,7 +30,7 @@ class _WorkingGroq:
     async def is_available(self) -> bool:
         return True
 
-    async def generate_json(self, _system_prompt: str, _user_prompt: str) -> dict:
+    async def generate_json(self, _system_prompt: str, _user_prompt: str) -> dict[str, Any]:
         return {
             "findings": [
                 {
@@ -46,10 +48,10 @@ class _WorkingGroq:
 
 class TestLLMFallback:
     @pytest.mark.asyncio
-    async def test_ollama_offline_falls_back_to_groq(self):
+    async def test_ollama_offline_falls_back_to_groq(self) -> None:
         client = FallbackLLMClient(
-            ollama=_OfflineOllama(),  # type: ignore[arg-type]
-            groq=_WorkingGroq(),  # type: ignore[arg-type]
+            ollama=_OfflineOllama(),
+            groq=_WorkingGroq(),
         )
         assert await client.is_available() is True
         assert client.model == "llama-3.1-8b-instant"
@@ -69,7 +71,7 @@ class TestLLMFallback:
             tenant_id="tenant-a",
         )
         engine = EvaluationEngine(
-            semantic_evaluator=SemanticEvaluator(enabled=True, client=client)  # type: ignore[arg-type]
+            semantic_evaluator=SemanticEvaluator(enabled=True, client=client)
         )
         res = await engine.evaluate_call(call)
         assert res.ai_status == "completed"
@@ -78,10 +80,10 @@ class TestLLMFallback:
         assert res.ai_findings[0].invariant_id == "INV-AI-001"
 
     @pytest.mark.asyncio
-    async def test_no_ollama_and_no_groq_key_degrades_gracefully(self):
+    async def test_no_ollama_and_no_groq_key_degrades_gracefully(self) -> None:
         groq = GroqClient(api_key="")
         client = FallbackLLMClient(
-            ollama=_OfflineOllama(),  # type: ignore[arg-type]
+            ollama=_OfflineOllama(),
             groq=groq,
         )
         assert await client.is_available() is False
@@ -96,7 +98,7 @@ class TestLLMFallback:
             tenant_id="tenant-a",
         )
         engine = EvaluationEngine(
-            semantic_evaluator=SemanticEvaluator(enabled=True, client=client)  # type: ignore[arg-type]
+            semantic_evaluator=SemanticEvaluator(enabled=True, client=client)
         )
         res = await engine.evaluate_call(call)
         assert res.ai_status == "unavailable"

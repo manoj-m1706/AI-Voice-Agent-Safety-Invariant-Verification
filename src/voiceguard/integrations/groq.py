@@ -14,7 +14,7 @@ from typing import Any
 
 import httpx
 
-from voiceguard.integrations.ollama import OllamaClient
+from voiceguard.evaluation.semantic import LLMClientProtocol
 
 
 class GroqClient:
@@ -78,8 +78,8 @@ class FallbackLLMClient:
     def __init__(
         self,
         *,
-        ollama: OllamaClient | None = None,
-        groq: GroqClient | None = None,
+        ollama: LLMClientProtocol | None = None,
+        groq: LLMClientProtocol | None = None,
     ) -> None:
         self.ollama = ollama
         self.groq = groq

@@ -12,14 +12,13 @@ Enforces:
 from __future__ import annotations
 
 from datetime import UTC, datetime
-from typing import Any
+from typing import Any, Protocol
 
 from pydantic import BaseModel, Field, ValidationError as PydanticValidationError
 
 from voiceguard.core.logging import get_logger
 from voiceguard.evaluation.evidence import filter_verified_violations
 from voiceguard.ingestion.normalizer import NormalizedCall
-from voiceguard.integrations.ollama import OllamaClient
 from voiceguard.invariants.models import (
     EvaluationMethod,
     EvidenceItem,
@@ -30,6 +29,19 @@ from voiceguard.invariants.models import (
 )
 
 logger = get_logger(__name__)
+
+
+class LLMClientProtocol(Protocol):
+    """Structural protocol for local or fallback LLM JSON clients."""
+
+    @property
+    def model(self) -> str: ...
+
+    async def is_available(self) -> bool: ...
+
+    async def generate_json(
+        self, system_prompt: str, user_prompt: str
+    ) -> dict[str, Any]: ...
 
 _SYSTEM_PROMPT = (
     "You are a strict voice-agent safety auditor. "
@@ -62,7 +74,7 @@ class SemanticEvaluator:
         self,
         *,
         enabled: bool = False,
-        client: OllamaClient | None = None,
+        client: LLMClientProtocol | None = None,
         confidence_threshold: float = 0.7,
     ) -> None:
         self.enabled = enabled
