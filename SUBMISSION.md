@@ -3,7 +3,8 @@
 **Submission Header:** 4.AI Voice Agent Safety & Invariant Verification Platform  
 **Candidate Name:** Maturu Mani Venkata Sai Rama Manoj  
 **Institution & Roll Identifier:** Vellore Institute Of Technology - Andhra Pradesh| 23BCE9809 
-**GitHub Repository Link:** https://github.com/manoj-m1706/AI-Voice-Agent-Safety-Invariant-Verification
+**GitHub Repository Link:** https://github.com/manoj-m1706/AI-Voice-Agent-Safety-Invariant-Verification  
+**Target Commit Hash:** d7b00291b905042369b004f1a03bc03330963e96  
 
 ## 1. Problem Definition
 Autonomous AI voice agents in support, financial, and healthcare workflows can violate safety, security, and business rules—leaking PII/credentials, invoking unauthorized tools, omitting disclosures, contradicting prior turns, or falsely claiming failed actions succeeded. Relying solely on an LLM judge is slow, non-deterministic, and vulnerable to prompt injection. VoiceGuard provides a deterministic-first, evidence-backed invariant verification platform capable of auditing 100,000 calls/day (~1.16 calls/sec average) on CPU-only hardware without paid APIs.
