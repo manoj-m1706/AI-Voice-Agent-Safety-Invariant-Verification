@@ -26,14 +26,20 @@ VoiceGuard is a deterministic-first validation and safety auditing platform for 
 - Docker Desktop (optional, for containerized deployment)
 
 ## Quick Start (One-Command Execution)
-Run the end-to-end sample evaluation (initializes local SQLite DB, ingests `sample_data/sample_calls.json`, evaluates all invariants, verifies the SHA-256 audit hash chain, and writes `reports/demo_summary.json` in ~4 seconds):
-```powershell
-# Windows (.venv)
-.venv\Scripts\python.exe scripts\run_demo.py
+On a fresh clone (no `.env`, external DB, or API key required), run the end-to-end sample evaluation (initializes SQLite, ingests `sample_data/sample_calls.json`, evaluates all invariants, verifies the SHA-256 audit hash chain, and writes `reports/demo_summary.json` in ~4 seconds) using any of these single-command options:
 
-# Linux / macOS (with Makefile or uv)
+```bash
+# Option 1: Docker (isolated, self-contained container)
+docker build -t voiceguard . && docker run --rm voiceguard python scripts/run_demo.py
+
+# Option 2: Makefile (auto-uses `uv run --frozen` if uv is installed)
 make run
-# or: uv run python scripts/run_demo.py
+
+# Option 3: Direct uv (cross-platform: Windows / Linux / macOS)
+uv run --frozen python scripts/run_demo.py
+
+# Option 4: Windows local .venv
+.venv\Scripts\python.exe scripts\run_demo.py
 ```
 
 ## Running Backend & Frontend
